@@ -1,0 +1,27 @@
+
+# Document processing
+pymupdf
+python-docx
+
+# RAG and vector database
+chromadb
+sentence-transformers
+rank-bm25
+
+# LLM integration
+openai
+
+# Environment configuration
+python-dotenv
+
+# Data processing
+numpy
+pandas
+
+# Testing
+pytest
+pytest-cov
+
+# Jupyter Notebook
+jupyter
+ipykernel

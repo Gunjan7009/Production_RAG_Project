@@ -1,0 +1,34 @@
+
+# Environment variables and secrets
+.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated databases and data
+data/chroma_db/
+data/processed/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
