@@ -1,0 +1,330 @@
+{
+    "default_policy": {
+        "sensitivity": "restricted",
+        "allowed_roles": [
+            "admin"
+        ]
+    },
+    "roles": [
+        "intern",
+        "employee",
+        "manager",
+        "finance_manager",
+        "hr_manager",
+        "it_admin",
+        "compliance_officer",
+        "procurement_manager",
+        "operations_manager",
+        "quality_manager",
+        "admin"
+    ],
+    "departments": {
+        "ETH": "Compliance",
+        "FIN": "Finance",
+        "HR": "Human Resources",
+        "IT": "IT",
+        "OPS": "Operations",
+        "PUR": "Procurement",
+        "QMS": "Quality",
+        "EXT": "External"
+    },
+    "documents": {
+        "EXT-FALCON-001": {
+            "department": "External",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "intern",
+                "employee",
+                "manager",
+                "finance_manager",
+                "hr_manager",
+                "it_admin",
+                "compliance_officer",
+                "procurement_manager",
+                "operations_manager",
+                "quality_manager",
+                "admin"
+            ]
+        },
+        "NX-ETH-001": {
+            "department": "Compliance",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "compliance_officer",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-FIN-001": {
+            "department": "Finance",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "manager",
+                "finance_manager",
+                "admin"
+            ]
+        },
+        "NX-FIN-002": {
+            "department": "Finance",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "manager",
+                "finance_manager",
+                "admin"
+            ]
+        },
+        "NX-FIN-003": {
+            "department": "Finance",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "manager",
+                "finance_manager",
+                "admin"
+            ]
+        },
+        "NX-HR-001": {
+            "department": "Human Resources",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "manager",
+                "hr_manager",
+                "admin"
+            ]
+        },
+        "NX-HR-002": {
+            "department": "Human Resources",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "manager",
+                "hr_manager",
+                "admin"
+            ]
+        },
+        "NX-HR-003": {
+            "department": "Human Resources",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "manager",
+                "hr_manager",
+                "admin"
+            ]
+        },
+        "NX-HR-004": {
+            "department": "Human Resources",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "manager",
+                "hr_manager",
+                "admin"
+            ]
+        },
+        "NX-IT-001": {
+            "department": "IT",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "it_admin",
+                "admin"
+            ]
+        },
+        "NX-IT-002": {
+            "department": "IT",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "it_admin",
+                "admin"
+            ]
+        },
+        "NX-IT-003": {
+            "department": "IT",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "it_admin",
+                "admin"
+            ]
+        },
+        "NX-IT-004": {
+            "department": "IT",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "it_admin",
+                "admin"
+            ]
+        },
+        "NX-IT-005": {
+            "department": "IT",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "it_admin",
+                "admin"
+            ]
+        },
+        "NX-OPS-001": {
+            "department": "Operations",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "intern",
+                "manager",
+                "operations_manager",
+                "admin"
+            ]
+        },
+        "NX-OPS-002": {
+            "department": "Operations",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "intern",
+                "manager",
+                "operations_manager",
+                "admin"
+            ]
+        },
+        "NX-OPS-003": {
+            "department": "Operations",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "intern",
+                "manager",
+                "operations_manager",
+                "admin"
+            ]
+        },
+        "NX-OPS-004": {
+            "department": "Operations",
+            "sensitivity": "internal",
+            "allowed_roles": [
+                "employee",
+                "intern",
+                "manager",
+                "operations_manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-001": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-002": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-003": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-004": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-005": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-006": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-007": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-008": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-PUR-009": {
+            "department": "Procurement",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "procurement_manager",
+                "finance_manager",
+                "manager",
+                "admin"
+            ]
+        },
+        "NX-QMS-001": {
+            "department": "Quality",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "quality_manager",
+                "operations_manager",
+                "admin"
+            ]
+        },
+        "NX-QMS-002": {
+            "department": "Quality",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "quality_manager",
+                "operations_manager",
+                "admin"
+            ]
+        },
+        "NX-QMS-003": {
+            "department": "Quality",
+            "sensitivity": "confidential",
+            "allowed_roles": [
+                "quality_manager",
+                "operations_manager",
+                "admin"
+            ]
+        }
+    }
+}

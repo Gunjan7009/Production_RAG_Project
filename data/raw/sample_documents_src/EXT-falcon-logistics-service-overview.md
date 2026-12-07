@@ -1,10 +1,16 @@
 ---
+doc_id: EXT-FALCON-001
 title: Falcon Logistics - Service Overview 2026
+version: 1.0
+effective_date: 2026-01-01
+owner: External Supplier
+status: Current
 format: pdf
 file: falcon-logistics_service-overview.pdf
 external: true
-issuer: Falcon Logistics SAS (fictional supplier)
+issuer: Falcon Logistics SAS
 ---
+
 
 ## About Falcon Logistics
 

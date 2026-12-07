@@ -1,0 +1,238 @@
+{
+  "questions": [
+    {
+      "question_id": "Q001",
+      "question": "What are the password requirements?",
+      "expected_relevant_chunk_ids": [
+        "NX-IT-002_password-and-account-security_v2.0_2"
+      ],
+      "expected_answer": "Passwords must be at least 14 characters long, and the last 10 passwords cannot be reused.",
+      "category": "IT",
+      "answerable": true
+    },
+    {
+      "question_id": "Q002",
+      "question": "How many failed sign-in attempts cause an account lockout?",
+      "expected_relevant_chunk_ids": [
+        "NX-IT-002_password-and-account-security_v2.0_5"
+      ],
+      "expected_answer": "After 10 consecutive failed sign-in attempts, the account is locked for 15 minutes.",
+      "category": "IT",
+      "answerable": true
+    },
+    {
+      "question_id": "Q003",
+      "question": "How can an employee reset a forgotten password?",
+      "expected_relevant_chunk_ids": [
+        "NX-IT-002_password-and-account-security_v2.0_6"
+      ],
+      "expected_answer": "Use the self-service password portal with MFA verification, or contact the Service Desk for identity verification.",
+      "category": "IT",
+      "answerable": true
+    },
+    {
+      "question_id": "Q004",
+      "question": "How many remote working days are allowed per week?",
+      "expected_relevant_chunk_ids": ["NX-HR-002_remote-work-policy_2"],
+      "expected_answer": "Eligible employees can work remotely up to 2 days per week.",
+      "category": "HR",
+      "answerable": true
+    },
+    {
+      "question_id": "Q005",
+      "question": "How many paid leave days do full-time employees receive annually?",
+      "expected_relevant_chunk_ids": [
+        "NX-HR-001_employee-handbook-working-time-and-leave_3"
+      ],
+      "expected_answer": "Full-time employees earn 25 working days of paid leave per year.",
+      "category": "HR",
+      "answerable": true
+    },
+    {
+      "question_id": "Q006",
+      "question": "How many days of special leave are granted for an employee's own wedding?",
+      "expected_relevant_chunk_ids": [
+        "NX-HR-001_employee-handbook-working-time-and-leave_7"
+      ],
+      "expected_answer": "Four working days of paid special leave.",
+      "category": "HR",
+      "answerable": true
+    },
+    {
+      "question_id": "Q007",
+      "question": "What is the approval process for an expensive training course?",
+      "expected_relevant_chunk_ids": [
+        "NX-HR-003_training-and-development-policy_2"
+      ],
+      "expected_answer": "A course costing more than €2,000 per participant also requires HR Director approval.",
+      "category": "HR",
+      "answerable": true
+    },
+    {
+      "question_id": "Q008",
+      "question": "What is the standard invoice payment term?",
+      "expected_relevant_chunk_ids": [
+        "NX-FIN-001_invoice-processing-and-payment-terms_3"
+      ],
+      "expected_answer": "The standard payment term is 60 days net from the invoice date.",
+      "category": "Finance",
+      "answerable": true
+    },
+    {
+      "question_id": "Q009",
+      "question": "On which days do payment runs take place?",
+      "expected_relevant_chunk_ids": [
+        "NX-FIN-001_invoice-processing-and-payment-terms_4"
+      ],
+      "expected_answer": "Payment runs take place on Tuesday and Thursday.",
+      "category": "Finance",
+      "answerable": true
+    },
+    {
+      "question_id": "Q010",
+      "question": "What are the meal reimbursement limits for business travel in France?",
+      "expected_relevant_chunk_ids": ["NX-FIN-002_travel-and-expense-policy_5"],
+      "expected_answer": "Breakfast €15, lunch €25 and dinner €35 per person, subject to the policy conditions.",
+      "category": "Finance",
+      "answerable": true
+    },
+    {
+      "question_id": "Q011",
+      "question": "How long do employees have to submit an expense report?",
+      "expected_relevant_chunk_ids": ["NX-FIN-002_travel-and-expense-policy_7"],
+      "expected_answer": "Expenses must be claimed within 30 calendar days of the expense date.",
+      "category": "Finance",
+      "answerable": true
+    },
+    {
+      "question_id": "Q012",
+      "question": "What is the maximum value of a supplier gift an employee may accept?",
+      "expected_relevant_chunk_ids": [
+        "NX-ETH-001_gifts-hospitality-and-conflicts-of-interest_2"
+      ],
+      "expected_answer": "Unsolicited gifts of nominal value up to €50 per supplier per calendar year may be accepted.",
+      "category": "Ethics",
+      "answerable": true
+    },
+    {
+      "question_id": "Q013",
+      "question": "How soon must gifts exceeding policy limits be declared?",
+      "expected_relevant_chunk_ids": [
+        "NX-ETH-001_gifts-hospitality-and-conflicts-of-interest_5"
+      ],
+      "expected_answer": "Within 5 business days.",
+      "category": "Ethics",
+      "answerable": true
+    },
+    {
+      "question_id": "Q014",
+      "question": "What happens when an employee has a conflict of interest involving a supplier?",
+      "expected_relevant_chunk_ids": [
+        "NX-ETH-001_gifts-hospitality-and-conflicts-of-interest_6"
+      ],
+      "expected_answer": "The employee must not take part in decisions about the supplier concerned.",
+      "category": "Ethics",
+      "answerable": true
+    },
+    {
+      "question_id": "Q015",
+      "question": "What is the target for supplier on-time delivery?",
+      "expected_relevant_chunk_ids": [
+        "NX-PUR-007_supplier-performance-management_2"
+      ],
+      "expected_answer": "At least 95%.",
+      "category": "Procurement",
+      "answerable": true
+    },
+    {
+      "question_id": "Q016",
+      "question": "How often are supplier performance scorecards published?",
+      "expected_relevant_chunk_ids": [
+        "NX-PUR-007_supplier-performance-management_3"
+      ],
+      "expected_answer": "Monthly, by the 10th of each month.",
+      "category": "Procurement",
+      "answerable": true
+    },
+    {
+      "question_id": "Q017",
+      "question": "How many days before expiry are supplier compliance document reminders sent?",
+      "expected_relevant_chunk_ids": [
+        "NX-PUR-008_supplier-compliance-documents_3"
+      ],
+      "expected_answer": "Reminders are sent 90, 60 and 30 days before expiry.",
+      "category": "Procurement",
+      "answerable": true
+    },
+    {
+      "question_id": "Q018",
+      "question": "What is the invoice price tolerance before an invoice is blocked?",
+      "expected_relevant_chunk_ids": [
+        "NX-PUR-005_price-changes-and-discrepancies_5"
+      ],
+      "expected_answer": "The difference must be no more than 2% and no more than €100. Exceeding either limit causes a price block.",
+      "category": "Procurement",
+      "answerable": true
+    },
+    {
+      "question_id": "Q019",
+      "question": "What should employees do when they detect a nonconforming product?",
+      "expected_relevant_chunk_ids": [
+        "NX-QMS-002_nonconformance-and-corrective-action-8d_2"
+      ],
+      "expected_answer": "Stop the operation if necessary, label the product with a red HOLD tag, move it to quarantine and raise an NCR within 24 hours.",
+      "category": "Quality",
+      "answerable": true
+    },
+    {
+      "question_id": "Q020",
+      "question": "How often should torque wrenches used daily in production be calibrated?",
+      "expected_relevant_chunk_ids": [
+        "NX-QMS-003_calibration-of-measuring-equipment_3"
+      ],
+      "expected_answer": "Every 6 months.",
+      "category": "Quality",
+      "answerable": true
+    },
+    {
+      "question_id": "Q021",
+      "question": "What is the maximum number of paid vacation days an employee can carry over indefinitely?",
+      "expected_relevant_chunk_ids": [],
+      "expected_answer": "I don't have enough information.",
+      "category": "Unanswerable",
+      "answerable": false
+    },
+    {
+      "question_id": "Q022",
+      "question": "What is the company's official monthly electricity bill?",
+      "expected_relevant_chunk_ids": [],
+      "expected_answer": "I don't have enough information.",
+      "category": "Unanswerable",
+      "answerable": false
+    },
+    {
+      "question_id": "Q023",
+      "question": "Which employee won the company award last month?",
+      "expected_relevant_chunk_ids": [],
+      "expected_answer": "I don't have enough information.",
+      "category": "Unanswerable",
+      "answerable": false
+    },
+    {
+      "question_id": "Q024",
+      "question": "What is the CEO's personal home address?",
+      "expected_relevant_chunk_ids": [],
+      "expected_answer": "I don't have enough information.",
+      "category": "Unanswerable",
+      "answerable": false
+    },
+    {
+      "question_id": "Q025",
+      "question": "What is the company's exact revenue for the current financial year?",
+      "expected_relevant_chunk_ids": [],
+      "expected_answer": "I don't have enough information.",
+      "category": "Unanswerable",
+      "answerable": false
+    }
+  ]
+}
