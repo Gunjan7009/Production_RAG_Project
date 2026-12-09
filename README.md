@@ -50,3 +50,20 @@ system that answers questions using company documents.
 ## Project Status
 
 Phase 1: Project setup
+
+## Retrieval evaluation
+
+Run the permission-aware retrieval comparison suite with:
+
+```powershell
+.\venv\Scripts\python.exe -m pytest -q evals\test_retrieval_comparison.py
+```
+
+The suite uses the existing ChromaDB collection and local embedding model; it
+does not call OpenRouter or rebuild the index. To save the metadata-only
+comparison report as JSON:
+
+```powershell
+$env:RAG_EVAL_REPORT_PATH = "evals\retrieval_comparison_report.json"
+.\venv\Scripts\python.exe -m pytest -q evals\test_retrieval_comparison.py
+```

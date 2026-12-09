@@ -29,23 +29,46 @@ class KeywordSearch:
     def tokenize(self, text):
         return re.findall(r"\b\w+\b", text.lower())
 
-    def search(self, query, top_k=5):
+    def search(self, query, user_role, top_k=5):
         # Tokenize the user's question
         tokenized_query = self.tokenize(query)
 
-        # Calculate BM25 scores
-        scores = self.bm25.get_scores(tokenized_query)
+        if not tokenized_query:
+            return []
+
+        authorized_indexes = [
+            index
+            for index, chunk in enumerate(self.chunks)
+            if user_role in chunk["metadata"].get(
+                "allowed_roles", ["admin"]
+            )
+        ]
+
+        if not authorized_indexes:
+            return []
+
+        authorized_corpus = [
+            self.tokenize(self.chunks[index]["content"])
+            for index in authorized_indexes
+        ]
+        authorized_bm25 = BM25Okapi(authorized_corpus)
+        scores = authorized_bm25.get_scores(tokenized_query)
 
         # Get the highest-scoring chunk indexes
-        ranked_indexes = scores.argsort()[::-1][:top_k]
+        ranked_indexes = sorted(
+            range(len(authorized_indexes)),
+            key=lambda index: scores[index],
+            reverse=True
+        )[:top_k]
 
         results = []
 
-        for index in ranked_indexes:
-            if scores[index] <= 0:
+        for authorized_index in ranked_indexes:
+            score = scores[authorized_index]
+            if score <= 0:
                 continue
 
-            chunk = self.chunks[index]
+            chunk = self.chunks[authorized_indexes[authorized_index]]
 
             results.append({
                 "chunk_id": chunk["chunk_id"],
@@ -57,7 +80,7 @@ class KeywordSearch:
                     "version": chunk["metadata"].get("version", ""),
                     "status": chunk["metadata"].get("status", "")
                 },
-                "score": float(scores[index])
+                "score": float(score)
             })
 
         return results

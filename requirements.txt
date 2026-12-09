@@ -25,3 +25,7 @@ pytest-cov
 # Jupyter Notebook
 jupyter
 ipykernel
+
+# API
+fastapi
+uvicorn

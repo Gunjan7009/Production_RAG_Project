@@ -9,16 +9,16 @@ class HybridSearch:
         self.vector_store = VectorStore()
         self.keyword_search = KeywordSearch()
 
-    def search(self, query, top_k=5, rrf_constant=60):
+    def search(self, query, user_role, top_k=5, rrf_constant=60):
 
         # 1. Get semantic search results
         semantic_results = self.vector_store.semantic_search(
-            query, top_k=top_k
+            query, user_role, top_k=top_k
         )
 
         # 2. Get BM25 keyword search results
         keyword_results = self.keyword_search.search(
-            query, top_k=top_k
+            query, user_role, top_k=top_k
         )
 
         # 3. Store combined results

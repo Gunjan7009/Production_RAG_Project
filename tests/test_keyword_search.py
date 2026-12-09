@@ -7,7 +7,11 @@ def test_keyword_search():
 
     query = "What are the password requirements?"
 
-    results = keyword_search.search(query, top_k=5)
+    results = keyword_search.search(
+        query=query,
+        user_role="it_admin",
+        top_k=5
+    )
 
     print("\n========== BM25 SEARCH RESULTS ==========")
 
@@ -16,7 +20,6 @@ def test_keyword_search():
         print("Title:", result["metadata"]["title"])
         print("Heading:", result["metadata"]["heading_path"])
         print("BM25 Score:", result["score"])
-        print("Content:", result["content"][:300])
 
     print("\nTotal results:", len(results))
 

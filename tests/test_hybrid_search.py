@@ -8,7 +8,11 @@ def test_hybrid_search():
 
     query = "What are the password requirements?"
 
-    results = hybrid_search.search(query, top_k=5)
+    results = hybrid_search.search(
+        query=query,
+        user_role="it_admin",
+        top_k=5
+    )
 
     print("\n========== HYBRID SEARCH RESULTS ==========")
 
@@ -19,7 +23,6 @@ def test_hybrid_search():
         print("Semantic Rank:", result["semantic_rank"])
         print("Keyword Rank:", result["keyword_rank"])
         print("RRF Score:", result["rrf_score"])
-        print("Content:", result["content"][:300])
 
     print("\nTotal results:", len(results))
 

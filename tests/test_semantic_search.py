@@ -6,7 +6,11 @@ def test_semantic_search():
 
     query = "What is the company's password security policy?"
 
-    results = vector_store.semantic_search(query, top_k=5)
+    results = vector_store.semantic_search(
+        query=query,
+        user_role="it_admin",
+        top_k=5
+    )
 
     print("\n========== SEMANTIC SEARCH RESULTS ==========")
 
@@ -15,7 +19,7 @@ def test_semantic_search():
         print("Title:", result["metadata"]["title"])
         print("Heading:", result["metadata"]["heading_path"])
         print("Distance:", result["distance"])
-        print("Content:", result["content"][:300])
+        print("Semantic score:", result["semantic_score"])
 
     print("\nTotal results:", len(results))
 

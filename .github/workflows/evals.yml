@@ -1,0 +1,45 @@
+
+name: Production RAG Evaluations
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  rag-evaluation:
+    runs-on: ubuntu-latest
+
+    env:
+      OPENROUTER_API_KEY: ci-test-key
+      OPENROUTER_BASE_URL: https://openrouter.ai/api/v1
+      OPENROUTER_MODEL: openrouter/free
+      EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Extract company documents
+        run: python -m src.save_processed_documents
+
+      - name: Generate document chunks
+        run: python -m src.chunk_documents
+
+      - name: Build ChromaDB vector index
+        run: python -m src.build_vector_store
+
+      - name: Run complete test suite
+        run: python -m pytest -v

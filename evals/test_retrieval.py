@@ -1,7 +1,5 @@
 
 from src.vector_store import VectorStore
-from src.keyword_search import KeywordSearch
-from src.hybrid_search import HybridSearch
 
 
 def calculate_recall(retrieved_ids, relevant_ids):
@@ -15,26 +13,31 @@ def calculate_recall(retrieved_ids, relevant_ids):
 
 def test_retrieval_comparison():
 
-    # Initialize all three retrieval methods
+    # Initialize the shared permission-aware retrieval implementation.
     vector_store = VectorStore()
-    keyword_search = KeywordSearch()
-    hybrid_search = HybridSearch()
 
-    # Test question and its known relevant chunk IDs
+    # Test question and its known relevant chunk IDs.
     query = "What are the password requirements?"
+    user_role = "it_admin"
 
     relevant_ids = {
         "NX-IT-002_password-and-account-security_v2.0_2"
     }
 
     # Semantic search
-    semantic_results = vector_store.semantic_search(query, top_k=5)
+    semantic_results = vector_store.semantic_search(
+        query, user_role=user_role, top_k=5
+    )
 
     # BM25 keyword search
-    keyword_results = keyword_search.search(query, top_k=5)
+    keyword_results = vector_store.keyword_search(
+        query, user_role=user_role, top_k=5
+    )
 
     # Hybrid search
-    hybrid_results = hybrid_search.search(query, top_k=5)
+    hybrid_results = vector_store.hybrid_search(
+        query, user_role=user_role, top_k=5
+    )
 
     # Calculate Recall@5
     semantic_recall = calculate_recall(
