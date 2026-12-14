@@ -56,7 +56,6 @@ Production_RAG/
 │   ├── __pycache__/
 │   ├── evaluation_dataset.json
 │   ├── retrieval_comparison_report.json
-│   ├── test_permissions.py
 │   ├── test_qa.py
 │   ├── test_retrieval_comparison.py
 │   └── test_retrieval.py
