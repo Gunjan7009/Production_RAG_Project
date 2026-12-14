@@ -248,7 +248,7 @@ class VectorStore:
         ranked_ids = sorted(
             rrf_scores,
             key=rrf_scores.get,
-            reverse=True
+            reverse=False
         )
 
         hybrid_results = []
