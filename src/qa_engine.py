@@ -1,4 +1,3 @@
-
 import json
 import re
 import time
@@ -27,9 +26,8 @@ from src.vector_store import VectorStore
 
 LOG_PATH = BASE_DIR / "logs" / "qa_traces.jsonl"
 
-FALLBACK_ANSWER = (
-    "I don't have enough information to answer this question."
-)
+# Exact refusal wording required by the project brief.
+FALLBACK_ANSWER = "I don't have enough information to answer that."
 SERVICE_UNAVAILABLE_ANSWER = (
     "The answer service is temporarily unavailable. Please try again later."
 )
@@ -137,12 +135,19 @@ class QAEngine:
                 (time.perf_counter() - start_time) * 1000, 2
             )
 
+            grounded = (
+                status == "success"
+                and answer != FALLBACK_ANSWER
+                and bool(citations)
+            )
+
             return {
-                "trace_id": trace_id,
                 "question": question,
                 "user_role": user_role,
                 "answer": answer,
                 "citations": citations,
+                "grounded": grounded,
+                "trace_id": trace_id,
                 "retrieved_chunks": retrieved_details,
                 "invalid_citations": invalid_citations,
                 "status": status,
@@ -304,6 +309,7 @@ Provide a clear answer with citations.
         citations = []
         seen_citations = set()
         invalid_citations = []
+        citation_refs = {}
 
         for doc_id, chunk_id in matches:
 
@@ -334,23 +340,47 @@ Provide a clear answer with citations.
 
             if citation_key not in seen_citations:
 
+                metadata = source["metadata"]
+                citation_ref = len(citations) + 1
+                excerpt = " ".join(source["content"].split())
+                if len(excerpt) > 500:
+                    excerpt = excerpt[:497].rstrip() + "..."
+
                 citations.append({
+                    "ref": citation_ref,
                     "doc_id": doc_id,
-                    "chunk_id": chunk_id
+                    "title": metadata.get("title", doc_id),
+                    "chunk_id": chunk_id,
+                    "excerpt": excerpt
                 })
 
+                citation_refs[citation_key] = citation_ref
                 seen_citations.add(citation_key)
 
-        # Stage 7: Reject empty answers or invalid citations
+        # Stage 7: Reject empty answers or invalid citations.
+        # A refusal must never carry citations or be marked as grounded.
         if not answer or invalid_citations:
 
             answer = FALLBACK_ANSWER
             citations = []
+            citation_refs = {}
 
         elif answer != FALLBACK_ANSWER and not citations:
 
             answer = FALLBACK_ANSWER
             citations = []
+            citation_refs = {}
+
+        # Convert internal [DOC_ID | CHUNK_ID] markers into the numbered
+        # [1], [2] citation style shown in the assignment brief.
+        if answer != FALLBACK_ANSWER:
+            def replace_citation(match):
+                doc_id = match.group(1).strip()
+                chunk_id = match.group(2).strip()
+                ref = citation_refs.get((doc_id, chunk_id))
+                return f"[{ref}]" if ref is not None else match.group(0)
+
+            answer = re.sub(citation_pattern, replace_citation, answer)
 
         # Stage 8: Prepare final result
         result = create_result(
